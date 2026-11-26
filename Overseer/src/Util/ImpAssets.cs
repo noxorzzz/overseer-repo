@@ -240,11 +240,11 @@ internal static class ImpAssets
 
     private static bool LoadAsset<T>(AssetBundle assets, string path, out T loadedObject) where T : Object
     {
-        loadedObject = assets.LoadAsset<T>($"Assets/Overseer/{path}");
+        loadedObject = assets.LoadAsset<T>($"Assets/Imperium/{path}");
         if (!loadedObject)
         {
             Overseer.IO.LogError(
-                $"[INIT] Object 'Assets/Overseer/{path}' missing from the embedded Overseer asset bundle."
+                $"[INIT] Object 'Assets/Imperium/{path}' missing from the embedded asset bundle."
             );
             return false;
         }
