@@ -1,16 +1,16 @@
-site_name: Imperium Repo Wiki
+﻿site_name: Overseer Repo
 site_author: giosuel
-site_url: https://giosuel.github.io/imperium-repo
-site_description: The official Imperium Repo wiki. A powerful and highly performant all-in-one debugging tool to test and explore game mechanics and functionality in R.E.P.O.
+site_url: https://noxorzzz.github.io/overseer-repo/
+site_description: The official Overseer Repo wiki. A powerful and highly performant all-in-one debugging tool to test and explore game mechanics and functionality in R.E.P.O.
 
-repo_name: giosuel/imperium-repo
-repo_url: https://github.com/giosuel/imperium-repo
+repo_name: noxorzzz/overseer-repo
+repo_url: https://github.com/noxorzzz/overseer-repo
 
 nav:
  - Home: 'index.md'
  - Quick Start: 'quick-start.md'
  - The Console: 'console.md'
- - Imperium API:
+ - Overseer API:
     - 'api/index.md'
     - Visualization API:
       - Static Visualizers: 'api/visualization/static.md'
@@ -18,7 +18,7 @@ nav:
     - Portal API: 'api/portal.md'
     - Event Log API: 'api/event-log.md'
     - World API: 'api/world.md'
- - Issues: 'https://github.com/giosuel/imperium-repo/issues/'
+ - Issues: 'https://github.com/noxorzzz/overseer-repo/issues/'
 
 theme:
   name: material
@@ -55,8 +55,8 @@ theme:
   icon:
     repo: fontawesome/brands/github
     edit: material/file-edit-outline
-  logo: https://github.com/giosuel/imperium-repo/blob/development/assets/icon_256x256.png?raw=true
-  favicon: https://github.com/giosuel/imperium-repo/blob/development/assets/icon_256x256.png?raw=true
+  logo: https://github.com/noxorzzz/overseer-repo/blob/development/assets/icon_256x256.png?raw=true
+  favicon: https://github.com/noxorzzz/overseer-repo/blob/development/assets/icon_256x256.png?raw=true
 
 markdown_extensions:
   - admonition

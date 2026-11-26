@@ -1,11 +1,11 @@
-# Portal API
+﻿# Portal API
 
 <figure markdown="span" class="float-right-img">
-  ![Portal Window](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal.png?raw=true)
-  <figcaption>The code for this example can be found <a href="https://github.com/giosuel/imperium-repo/blob/development/Imperium/src/API/Examples/PortalExample.cs">here</a>.</figcaption>
+  ![Portal Window](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal.png?raw=true)
+  <figcaption>The code for this example can be found <a href="https://github.com/noxorzzz/overseer-repo/blob/development/Overseer/src/API/Examples/PortalExample.cs">here</a>.</figcaption>
 </figure>
 
-Imperium's Portal API is a toolkit for mod developers and game testers to dynamically build their own UIs within the Imperium UI to help them speed up their debugging and testing workflows. This can be useful to execute your own logic at a press of a button or expose internal properties in a simple and intuitve way.
+Overseer's Portal API is a toolkit for mod developers and game testers to dynamically build their own UIs within the Overseer UI to help them speed up their debugging and testing workflows. This can be useful to execute your own logic at a press of a button or expose internal properties in a simple and intuitve way.
 
 The portal window is divided into the registered portals which are further divided into sections.
 
@@ -23,7 +23,7 @@ The following code is an example on how to request your mod's portal and add ele
 ```csharp
 var toggleBinding = new ImpBinding<bool>(false);
 
-Imperium.API.Portal.ForGuid("<mod-guid>")
+Overseer.API.Portal.ForGuid("<mod-guid>")
     .InSection("<section-name>")
     .Register(
         new ImpPortalButton("Do something", () => {}),
@@ -31,7 +31,7 @@ Imperium.API.Portal.ForGuid("<mod-guid>")
     );
 ```
 
-Portal elements get and set their value via Imperium's bindings. Read more about Imperium bindings [here](http://localhost:8000/imperium-repo/api/index.html#the-imperium-binding).
+Portal elements get and set their value via Overseer's bindings. Read more about Overseer bindings [here](http://localhost:8000/overseer-repo/api/index.html#the-overseer-binding).
 
 ## Interactable Bindings
 
@@ -41,7 +41,7 @@ Interactable bindings are bindings of the type `IBinding<bool>` that let you con
 ```csharp
 var button = new ImpPortalButton("asdf", () => {});
 
-button.SetInteractableBinding(Imperium.API.State.IsLevelLoaded);
+button.SetInteractableBinding(Overseer.API.State.IsLevelLoaded);
 ```
 
 ## Tooltips
@@ -59,9 +59,9 @@ button.SetTooltip("Spawn", "Spawns all custom enemies");
 
 ### Button Element
 
-![Button Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-button.png?raw=true)
+![Button Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-button.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalButton`
+**Type:** `Overseer.API.Types.Portals.ImpPortalButton`
 
 #### Example
 ```csharp
@@ -76,9 +76,9 @@ var button = new ImpPortalButton(
 
 ### Text Field Element
 
-![Text Field Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-field.png?raw=true)
+![Text Field Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-field.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalTextField`
+**Type:** `Overseer.API.Types.Portals.ImpPortalTextField`
 
 #### Example
 ```csharp
@@ -98,9 +98,9 @@ var textField = new ImpPortalTextField(
 
 ### Number Field Element
 
-![Number Field Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-number-field.png?raw=true)
+![Number Field Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-number-field.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalNumberField`
+**Type:** `Overseer.API.Types.Portals.ImpPortalNumberField`
 
 #### Example
 ```csharp
@@ -125,9 +125,9 @@ var numberField = new ImpPortalNumberField(
 ### Decimal Field Element
 
 
-![Decimal Field Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-number-field.png?raw=true)
+![Decimal Field Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-number-field.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalDecimalField`
+**Type:** `Overseer.API.Types.Portals.ImpPortalDecimalField`
 
 #### Example
 ```csharp
@@ -151,9 +151,9 @@ var decimalField = new ImpPortalDecimalField(
 
 ### Dropdown Element
 
-![Dropdown Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-dropdown.png?raw=true)
+![Dropdown Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-dropdown.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalDropdown`
+**Type:** `Overseer.API.Types.Portals.ImpPortalDropdown`
 
 #### Example
 ```csharp
@@ -175,9 +175,9 @@ var dropdown = new ImpPortalDropdown(
 
 ### Toggle Element
 
-![Toggle Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-toggle.png?raw=true)
+![Toggle Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-toggle.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalToggle`
+**Type:** `Overseer.API.Types.Portals.ImpPortalToggle`
 
 #### Example
 ```csharp
@@ -197,9 +197,9 @@ var toggle = new ImpPortalToggle(
 
 ### Slider Element
 
-![Slider Element](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/portal-slider.png?raw=true)
+![Slider Element](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/portal-slider.png?raw=true)
 
-**Type:** `Imperium.API.Types.Portals.ImpPortalSlider`
+**Type:** `Overseer.API.Types.Portals.ImpPortalSlider`
 
 #### Example
 ```csharp

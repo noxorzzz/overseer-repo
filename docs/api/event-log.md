@@ -1,14 +1,14 @@
-# Event Log API
+﻿# Event Log API
 
 The event log is a database of events that can be fired by the game or any mod using it.
 
-![Event Log](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/event-log.png?raw=true)
+![Event Log](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/event-log.png?raw=true)
 
 ## Usage Guide
 The following example adds a new log to the event log.
 
 ```csharp
-Imperium.API.EventLog.Add(new EventLogMessage
+Overseer.API.EventLog.Add(new EventLogMessage
 {
     ObjectName = "<objectName>",
     Message = "<message>",
@@ -30,7 +30,7 @@ Imperium.API.EventLog.Add(new EventLogMessage
 The following example logs an event every time an enemy spawns.
 
 ```csharp
-using Imperium.API.Types;
+using Overseer.API.Types;
 
 [HarmonyPatch(typeof(EnemyParent))]
 private static void EnemyParentPatch
@@ -39,7 +39,7 @@ private static void EnemyParentPatch
     [HarmonyPatch("SpawnRPC")]
     private static void SpawnPatch(EnemyParent __instance)
     {
-        Imperium.API.EventLog.Add(new EventLogMessage
+        Overseer.API.EventLog.Add(new EventLogMessage
         {
             ObjectName = __instance.enemyName,
             Message = "This enemy just spawned",
@@ -69,12 +69,12 @@ private static void EnemyParentPatch
 
 This will look something like this in the game.
 
-![Event Log Example](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/event-log_example.png?raw=true)
+![Event Log Example](https://github.com/noxorzzz/overseer-repo/blob/development/assets/screenshots/event-log_example.png?raw=true)
 
 
 ### Event Types
 
-Imperium supports the following event types. The user can filter event logs by log type in the Event Log UI.
+Overseer supports the following event types. The user can filter event logs by log type in the Event Log UI.
 
 ```csharp
 public enum EventLogType

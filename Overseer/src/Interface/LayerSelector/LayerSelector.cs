@@ -1,0 +1,241 @@
+﻿#region
+
+using Overseer.Core;
+using Overseer.Core.Scripts;
+using Overseer.Extensions;
+using Overseer.Interface.Common;
+using Overseer.Interface.MapUI;
+using Overseer.Types;
+using Overseer.Util;
+using Librarium.Binding;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+#endregion
+
+namespace Overseer.Interface.LayerSelector;
+
+/// <summary>
+///     This UI is a bit special as it is neither a child of another UI nor does it have a keybinding to open it at any
+///     time.
+///     Instead, this UI can only be opened by the <see cref="ImpFreecam" /> and the <see cref="MapUI" />.
+/// </summary>
+internal class LayerSelector : BaseUI
+{
+    private int selectedLayer;
+    private GameObject layerTemplate;
+    private readonly LayerToggle[] layerToggles = new LayerToggle[31];
+
+    private ImpBinding<bool> isEnabledBinding = new(false);
+    private ImpBinding<int> layerMaskBinding = new(0);
+
+    private Transform fovSlider;
+    private Transform movementSpeedSlider;
+    private Transform controlBorder;
+
+    private const float toggleHeight = 12f;
+
+    internal ImpFreecam Freecam { get; set; }
+
+    protected override void InitUI()
+    {
+        // This needs to work standalone and as a widget (with and without scroll)
+        var layerList = transform.Find("Container/LayerList") ?? transform.Find("Content/Viewport/LayerList");
+
+        layerTemplate = layerList.Find("Template").gameObject;
+        layerTemplate.SetActive(false);
+
+        var listRect = layerList.GetComponent<RectTransform>();
+        listRect.sizeDelta = new Vector2(listRect.sizeDelta.x, layerToggles.Length * toggleHeight);
+
+        var positionY = 0f;
+
+        for (var i = 0; i < layerToggles.Length; i++)
+        {
+            var toggleObj = Instantiate(layerTemplate, layerList);
+            toggleObj.SetActive(true);
+            layerToggles[i] = toggleObj.AddComponent<LayerToggle>();
+            layerToggles[i].Init(LayerMask.LayerToName(i), i);
+            var currentIndex = i;
+            layerToggles[i].gameObject.AddComponent<ImpInteractable>().onEnter += _ =>
+            {
+                layerToggles[selectedLayer].SetSelected(false);
+                selectedLayer = currentIndex;
+                layerToggles[selectedLayer].SetSelected(true);
+            };
+            layerToggles[i].GetComponent<Button>().onClick.AddListener(OnLayerSelect);
+            layerToggles[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -positionY);
+
+            positionY += toggleHeight;
+        }
+
+        layerToggles[0].SetSelected(true);
+
+        Overseer.InputBindings.FreecamMap.NextLayer.performed += OnLayerDown;
+        Overseer.InputBindings.FreecamMap.PreviousLayer.performed += OnLayerUp;
+        Overseer.InputBindings.FreecamMap.ToggleLayer.performed += OnLayerToggleLayer;
+
+        fovSlider = transform.Find("FovSlider");
+        movementSpeedSlider = transform.Find("MovementSpeedSlider");
+        controlBorder = transform.Find("Border");
+
+        if (fovSlider)
+        {
+            fovSlider.gameObject.SetActive(false);
+            ImpSlider.Bind(
+                "FovSlider",
+                transform,
+                Overseer.Settings.Freecam.FreecamFieldOfView,
+                minValue: 1,
+                maxValue: 180,
+                playClickSound: false,
+                theme: theme
+            );
+        }
+
+        if (movementSpeedSlider)
+        {
+            movementSpeedSlider.gameObject.SetActive(false);
+            ImpSlider.Bind(
+                "MovementSpeedSlider",
+                transform,
+                Overseer.Settings.Freecam.FreecamMovementSpeed,
+                minValue: 1,
+                maxValue: 100,
+                playClickSound: false,
+                theme: theme
+            );
+        }
+
+        if (controlBorder && Freecam)
+        {
+            Freecam.IsFreehandModeEnabled.OnUpdate += isEnabled => controlBorder.gameObject.SetActive(isEnabled);
+            controlBorder.gameObject.SetActive(false);
+        }
+    }
+
+    protected override void OnThemePrimaryUpdate(ImpTheme themeUpdate)
+    {
+        ImpThemeManager.Style(
+            themeUpdate,
+            container,
+            new StyleOverride("", Variant.BACKGROUND),
+            new StyleOverride("Border", Variant.DARKER),
+            new StyleOverride("TitleBox", Variant.DARKER)
+        );
+
+        ImpThemeManager.Style(
+            themeUpdate,
+            transform,
+            new StyleOverride("Border", Variant.DARKER),
+            new StyleOverride("FovSlider", Variant.BACKGROUND),
+            new StyleOverride("FovSlider/Border", Variant.DARKER),
+            new StyleOverride("MovementSpeedSlider", Variant.BACKGROUND),
+            new StyleOverride("MovementSpeedSlider/Border", Variant.DARKER)
+        );
+
+        ImpThemeManager.StyleText(
+            themeUpdate,
+            container,
+            new StyleOverride("TitleBox/Title", Variant.FOREGROUND)
+        );
+
+        ImpThemeManager.Style(
+            themeUpdate,
+            layerTemplate.transform,
+            new StyleOverride("Hover", Variant.FADED)
+        );
+
+        foreach (var toggle in layerToggles)
+        {
+            ImpThemeManager.Style(
+                themeUpdate,
+                toggle.transform,
+                new StyleOverride("Hover", Variant.FADED)
+            );
+        }
+    }
+
+    internal void Bind(ImpBinding<bool> enabledBinding, ImpBinding<int> maskMinding)
+    {
+        isEnabledBinding = enabledBinding;
+        layerMaskBinding = maskMinding;
+        foreach (var toggle in layerToggles) toggle.UpdateIsOn(layerMaskBinding.Value);
+    }
+
+    private void OnLayerDown(InputAction.CallbackContext callbackContext)
+    {
+        if (!IsOpen) return;
+
+        layerToggles[selectedLayer].SetSelected(false);
+        if (selectedLayer == layerToggles.Length - 1)
+        {
+            selectedLayer = 0;
+        }
+        else
+        {
+            selectedLayer++;
+        }
+
+        layerToggles[selectedLayer].SetSelected(true);
+    }
+
+    private void OnLayerUp(InputAction.CallbackContext callbackContext)
+    {
+        if (!IsOpen) return;
+
+        layerToggles[selectedLayer].SetSelected(false);
+        if (selectedLayer == 0)
+        {
+            selectedLayer = layerToggles.Length - 1;
+        }
+        else
+        {
+            selectedLayer--;
+        }
+
+        layerToggles[selectedLayer].SetSelected(true);
+    }
+
+    private void OnLayerToggleLayer(InputAction.CallbackContext callbackContext)
+    {
+        if (!IsOpen) return;
+
+        OnLayerSelect();
+    }
+
+    private void OnLayerSelect()
+    {
+        if (Overseer.Settings.Preferences.PlaySounds.Value) GameUtils.PlayClip(ImpAssets.ButtonClick);
+
+        var newMask = ImpUtils.ToggleLayerInMask(layerMaskBinding.Value, selectedLayer);
+        layerMaskBinding.Set(newMask);
+        layerToggles[selectedLayer].UpdateIsOn(newMask);
+    }
+
+    protected override void OnClose()
+    {
+        if (controlBorder) controlBorder.gameObject.SetActive(false);
+        if (fovSlider) fovSlider.gameObject.SetActive(false);
+        if (movementSpeedSlider) movementSpeedSlider.gameObject.SetActive(false);
+    }
+
+    protected override void OnOpen(bool wasOpen)
+    {
+        if (fovSlider) fovSlider.gameObject.SetActive(true);
+        if (movementSpeedSlider) movementSpeedSlider.gameObject.SetActive(true);
+    }
+
+    private void Update()
+    {
+        if (Overseer.Interface.IsOpen() || MenuManager.instance.IsOpen())
+        {
+            if (IsOpen) Close();
+        }
+        else if (isEnabledBinding is { Value: true } && Overseer.Freecam.IsFreecamEnabled.Value)
+        {
+            if (!IsOpen) Open();
+        }
+    }
+}

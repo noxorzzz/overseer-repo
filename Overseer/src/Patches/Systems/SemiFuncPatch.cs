@@ -1,0 +1,46 @@
+﻿#region
+
+using HarmonyLib;
+
+#endregion
+
+namespace Overseer.Patches.Systems;
+
+[HarmonyPatch(typeof(SemiFunc))]
+internal static class SemiFuncPatch
+{
+    // [HarmonyPostfix]
+    // [HarmonyPatch("InputMovementY")]
+    // private static void InputMovementYPatch(ref float __result)
+    // {
+    //     if (Overseer.Freecam.IsFreecamEnabled.Value || Overseer.Interface.IsOpen()) __result = 0;
+    // }
+    //
+    // [HarmonyPostfix]
+    // [HarmonyPatch("InputMovementX")]
+    // private static void InputMovementXPatch(ref float __result)
+    // {
+    //     if (Overseer.Freecam.IsFreecamEnabled.Value || Overseer.Interface.IsOpen()) __result = 0;
+    // }
+
+    // [HarmonyPostfix]
+    // [HarmonyPatch("InputMouseX")]
+    // private static void InputMouseXPatch(ref float __result)
+    // {
+    //     if (Overseer.Freecam.IsFreecamEnabled.Value || Overseer.Interface.IsOpen()) __result = 0;
+    // }
+    //
+    // [HarmonyPostfix]
+    // [HarmonyPatch("InputMouseY")]
+    // private static void InputMouseYPatch(ref float __result)
+    // {
+    //     if (Overseer.Freecam.IsFreecamEnabled.Value || Overseer.Interface.IsOpen()) __result = 0;
+    // }
+
+    // [HarmonyPostfix]
+    // [HarmonyPatch("InputScrollY")]
+    // private static void InputScrollYPatch(ref float __result)
+    // {
+    //     if (Overseer.Freecam.IsFreecamEnabled.Value || Overseer.Interface.IsOpen()) __result = 0;
+    // }
+}
